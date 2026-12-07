@@ -1,5 +1,6 @@
-# Environment for taiga-front (legacy Angular 1.x / Gulp, node 16; node-sass needs build tools).
-# node 16 is installed to an isolated prefix so the agent runtime (node 22) is untouched.
+# Environment for taiga-front (legacy Angular 1.x / Gulp, node 16; node-sass needs node 16 + build tools).
+# node 16 is installed to an isolated prefix and put FIRST on PATH for the prewarm, so the repo
+# install AND its node-gyp children use node 16 — the agent runtime (node 22) is untouched.
 node: "16.19.1"
 setup: |
   set -e
@@ -10,5 +11,6 @@ setup: |
     mkdir -p /opt/node16
     tar -xzf /tmp/n16.tgz -C /opt/node16 --strip-components=1
   fi
-  echo "node16=$(/opt/node16/bin/node -v) python=$(python3 -V 2>&1)"
-install: PYTHON=python3 /opt/node16/bin/npm install --no-audit --no-fund --legacy-peer-deps
+  export PATH=/opt/node16/bin:$PATH
+  echo "active node=$(node -v) npm=$(npm -v) python=$(python3 -V 2>&1)"
+install: npm install --no-audit --no-fund --legacy-peer-deps
