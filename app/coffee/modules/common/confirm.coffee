@@ -45,7 +45,8 @@ class ConfirmService extends taiga.Service
         # Render content
         el.find(".title").text(title || '')
         el.find(".subtitle").text(subtitle || '')
-        el.find(".message").text(message || '')
+        # Allow trusted HTML in message so translated static tags like <strong> render
+        el.find(".message").html(message || '')
 
         # Assign event handlers
         el.on "click.confirm-dialog", ".js-confirm", debounce 2000, (event) =>
@@ -84,7 +85,8 @@ class ConfirmService extends taiga.Service
         # Render content
         lightbox.find(".title").text(title || '')
         lightbox.find(".subtitle").text(subtitle || '')
-        lightbox.find(".message").text(message || '')
+        # Allow trusted HTML in message so translated static tags like <strong> render
+        lightbox.find(".message").html(message || '')
 
         # Assign event handlers
         lightbox.on "click.confirm-dialog", ".js-confirm", debounce 2000, (event) =>
