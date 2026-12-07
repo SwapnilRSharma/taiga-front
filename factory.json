@@ -1,6 +1,0 @@
-{
-  "node": "16.19.1",
-  "packageManager": "npm",
-  "install": "npm install --no-audit --no-fund --legacy-peer-deps",
-  "test": "npm test"
-}
