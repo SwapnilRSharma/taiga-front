@@ -20,7 +20,8 @@
     "test": "./node_modules/karma/bin/karma start",
     "e2e": "./node_modules/.bin/babel-node run-e2e.js",
     "start": "npx gulp",
-    "ci:test": "npx gulp deploy && ./node_modules/karma/bin/karma start --single-run --browsers=ChromeHeadlessCI"
+    "ci:test": "npx gulp deploy && ./node_modules/karma/bin/karma start --single-run --browsers=ChromeHeadlessCI",
+    "test:e2e": "npx playwright test"
   },
   "devDependencies": {
     "angular-mocks": "1.5.5",
@@ -96,7 +97,8 @@
     "stylelint-scss": "^3.18.0",
     "through2": "^2.0.1",
     "uuid": "^3.3.2",
-    "vinyl-fs": "^2.1.1"
+    "vinyl-fs": "^2.1.1",
+    "@playwright/test": "^1.48.2"
   },
   "pre-commit": [
     "scss-lint"
