@@ -26,9 +26,9 @@ NOTIFICATION_MSG = {
 
 
 class ConfirmService extends taiga.Service
-    @.$inject = ["$q", "lightboxService", "$tgLoading", "$translate", "$filter"]
+    @.$inject = ["$q", "lightboxService", "$tgLoading", "$translate", "$filter", "$sanitize"]
 
-    constructor: (@q, @lightboxService, @loading, @translate, @filter) ->
+    constructor: (@q, @lightboxService, @loading, @translate, @filter, @sanitize) ->
         bindMethods(@)
 
     hide: (el)->
@@ -44,8 +44,9 @@ class ConfirmService extends taiga.Service
 
         # Render content
         el.find(".title").text(title || '')
-        el.find(".subtitle").text(subtitle || '')
-        el.find(".message").text(message || '')
+        # Allow limited HTML in subtitle/message via ngSanitize to support formatted translations safely
+        el.find(".subtitle").html(@sanitize(subtitle || ''))
+        el.find(".message").html(@sanitize(message || ''))
 
         # Assign event handlers
         el.on "click.confirm-dialog", ".js-confirm", debounce 2000, (event) =>
@@ -83,8 +84,9 @@ class ConfirmService extends taiga.Service
 
         # Render content
         lightbox.find(".title").text(title || '')
-        lightbox.find(".subtitle").text(subtitle || '')
-        lightbox.find(".message").text(message || '')
+        # Keep consistency with ask(): sanitize any optional HTML coming from translations
+        lightbox.find(".subtitle").html(@sanitize(subtitle || ''))
+        lightbox.find(".message").html(@sanitize(message || ''))
 
         # Assign event handlers
         lightbox.on "click.confirm-dialog", ".js-confirm", debounce 2000, (event) =>
