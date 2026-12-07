@@ -1,0 +1,13 @@
+# Environment for taiga-front (legacy Angular 1.x / Gulp toolchain that needs node 16).
+# node 16 is installed to an isolated prefix so the agent runtime (node 22) is untouched;
+# the repo install runs under that node.
+node: "16.19.1"
+setup: |
+  set -e
+  if [ ! -x /opt/node16/bin/node ]; then
+    curl -fsSL https://nodejs.org/dist/v16.19.1/node-v16.19.1-linux-x64.tar.gz -o /tmp/n16.tgz
+    mkdir -p /opt/node16
+    tar -xzf /tmp/n16.tgz -C /opt/node16 --strip-components=1
+  fi
+  echo "node16=$(/opt/node16/bin/node -v) npm16=$(/opt/node16/bin/npm -v)"
+install: /opt/node16/bin/npm install --no-audit --no-fund --legacy-peer-deps
