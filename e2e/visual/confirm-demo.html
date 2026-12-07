@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Confirm Demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body { font-family: sans-serif; padding: 24px; }
+      .lightbox { border: 1px solid #ccc; padding: 16px; max-width: 640px; }
+      .title { margin: 0 0 8px; }
+      .subtitle { color: #666; }
+      .message { display: inline; margin-left: 4px; }
+      .options { margin-top: 16px; }
+      .btn { padding: 6px 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="lightbox lightbox-generic-ask">
+      <form>
+        <h2 class="title">Remove relationship</h2>
+        <p>
+          <span class="subtitle">Are you sure you want to unlink</span>
+          <!-- This message replicates the fixed behavior: sanitized, real HTML rendered -->
+          <span class="message"> <strong>Design the homepage</strong>? </span>
+        </p>
+        <div class="options">
+          <button class="btn btn-cancel js-cancel" type="button">Cancel</button>
+          <button class="btn btn-confirm js-confirm" type="button">Accept</button>
+        </div>
+      </form>
+    </div>
+  </body>
+  </html>
