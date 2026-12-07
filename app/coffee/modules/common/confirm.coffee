@@ -26,9 +26,9 @@ NOTIFICATION_MSG = {
 
 
 class ConfirmService extends taiga.Service
-    @.$inject = ["$q", "lightboxService", "$tgLoading", "$translate", "$filter"]
+    @.$inject = ["$q", "lightboxService", "$tgLoading", "$translate", "$filter", "$sanitize"]
 
-    constructor: (@q, @lightboxService, @loading, @translate, @filter) ->
+    constructor: (@q, @lightboxService, @loading, @translate, @filter, @$sanitize) ->
         bindMethods(@)
 
     hide: (el)->
@@ -45,8 +45,8 @@ class ConfirmService extends taiga.Service
         # Render content
         el.find(".title").text(title || '')
         el.find(".subtitle").text(subtitle || '')
-        # Allow trusted HTML in message so translated static tags like <strong> render
-        el.find(".message").html(message || '')
+        # Sanitize message before insertion: allows safe inline tags (e.g., strong/em) while stripping unsafe input
+        el.find(".message").html(@$sanitize(message || ''))
 
         # Assign event handlers
         el.on "click.confirm-dialog", ".js-confirm", debounce 2000, (event) =>
@@ -85,8 +85,8 @@ class ConfirmService extends taiga.Service
         # Render content
         lightbox.find(".title").text(title || '')
         lightbox.find(".subtitle").text(subtitle || '')
-        # Allow trusted HTML in message so translated static tags like <strong> render
-        lightbox.find(".message").html(message || '')
+        # Sanitize message before insertion: allows safe inline tags (e.g., strong/em) while stripping unsafe input
+        lightbox.find(".message").html(@$sanitize(message || ''))
 
         # Assign event handlers
         lightbox.on "click.confirm-dialog", ".js-confirm", debounce 2000, (event) =>
