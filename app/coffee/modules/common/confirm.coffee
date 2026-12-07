@@ -43,9 +43,15 @@ class ConfirmService extends taiga.Service
         el = angular.element(lightboxSelector)
 
         # Render content
+        # Keep title/subtitle as plain text to avoid injecting HTML there
         el.find(".title").text(title || '')
         el.find(".subtitle").text(subtitle || '')
-        el.find(".message").text(message || '')
+        # Allow basic HTML in the message so translated strings like
+        # "... <strong>{{epicSubject}}</strong> ..." render as intended.
+        # Parameters are already escaped via angular-translate's
+        # useSanitizeValueStrategy('escapeParameters'), so this does not
+        # introduce XSS for interpolated values.
+        el.find(".message").html(message || '')
 
         # Assign event handlers
         el.on "click.confirm-dialog", ".js-confirm", debounce 2000, (event) =>
@@ -82,9 +88,10 @@ class ConfirmService extends taiga.Service
         lightbox = angular.element(lightboxSelector)
 
         # Render content
+        # Keep title/subtitle as plain text; allow HTML in message
         lightbox.find(".title").text(title || '')
         lightbox.find(".subtitle").text(subtitle || '')
-        lightbox.find(".message").text(message || '')
+        lightbox.find(".message").html(message || '')
 
         # Assign event handlers
         lightbox.on "click.confirm-dialog", ".js-confirm", debounce 2000, (event) =>
