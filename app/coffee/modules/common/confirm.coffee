@@ -26,9 +26,9 @@ NOTIFICATION_MSG = {
 
 
 class ConfirmService extends taiga.Service
-    @.$inject = ["$q", "lightboxService", "$tgLoading", "$translate", "$filter"]
+    @.$inject = ["$q", "lightboxService", "$tgLoading", "$translate", "$filter", "$sanitize"]
 
-    constructor: (@q, @lightboxService, @loading, @translate, @filter) ->
+    constructor: (@q, @lightboxService, @loading, @translate, @filter, @sanitize) ->
         bindMethods(@)
 
     hide: (el)->
@@ -43,9 +43,14 @@ class ConfirmService extends taiga.Service
         el = angular.element(lightboxSelector)
 
         # Render content
+        # Keep title/subtitle as text to avoid unintended HTML there
         el.find(".title").text(title || '')
         el.find(".subtitle").text(subtitle || '')
-        el.find(".message").text(message || '')
+        # Allow limited, safe HTML in the message (e.g. <strong>), sanitize first
+        if message
+            el.find(".message").html(@sanitize(message))
+        else
+            el.find(".message").text('')
 
         # Assign event handlers
         el.on "click.confirm-dialog", ".js-confirm", debounce 2000, (event) =>
@@ -84,7 +89,10 @@ class ConfirmService extends taiga.Service
         # Render content
         lightbox.find(".title").text(title || '')
         lightbox.find(".subtitle").text(subtitle || '')
-        lightbox.find(".message").text(message || '')
+        if message
+            lightbox.find(".message").html(@sanitize(message))
+        else
+            lightbox.find(".message").text('')
 
         # Assign event handlers
         lightbox.on "click.confirm-dialog", ".js-confirm", debounce 2000, (event) =>
