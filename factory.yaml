@@ -1,6 +1,8 @@
-# taiga-front: legacy node 16 toolchain. node 16 installed isolated + first on PATH; build
-# tools for node-sass; Karma runs headless via the baked Chromium (CHROME_BIN set by the env).
-# A Postgres service is declared to exercise the services layer (taiga-front itself doesn't use it).
+# taiga-front factory config.
+# - Agent-sandbox toolchain (legacy node 16) for implementing the fix + running Karma unit tests.
+# - compose: the real end-to-end verification. The factory stands up the full taiga-docker stack
+#   with THIS branch's taiga-front built in (the `self` overlay), then runs the e2e/ specs against
+#   the live preview and attaches the walkthrough to the PR.
 node: "16.19.1"
 setup: |
   set -e
@@ -13,6 +15,32 @@ setup: |
   export PATH=/opt/node16/bin:$PATH
 install: npm install --no-audit --no-fund --legacy-peer-deps
 test: npm run ci:test
-services:
-  - name: db
-    image: postgres:16
+compose:
+  stackRepo: https://github.com/taigaio/taiga-docker
+  ready:
+    port: 9000
+    path: /
+  ports: [9000]
+  # Point taiga's conf.json at this stack's preview proxy so the app renders + its API is reachable.
+  env:
+    TAIGA_SCHEME: https
+    TAIGA_DOMAIN: ${PREVIEW_HOST}
+    SUBPATH: ${PREVIEW_PATH}
+    WEBSOCKETS_SCHEME: wss
+  # After the PR opens, run the e2e/ specs against the live stack (fix overlaid) and post the video.
+  e2e:
+    port: 9000
+    specsFrom: taiga-front
+  overlays:
+    # Build THIS branch of taiga-front from source and mount it into the stock service, so the live
+    # stack contains the change under review. node-16 toolchain; neutralize the rotted build plugin.
+    - service: taiga-front
+      self: true
+      builder: node:16
+      install: npm ci
+      neutralize: [gulp-stylelint]
+      build: npx gulp deploy
+      output: dist
+      mount: /usr/share/nginx/html
+      include: [docker/conf.json.template]
+      expect: index.html
