@@ -8,9 +8,8 @@ test('open US detail modal from Kanban and preserve scroll', async ({ page }) =>
 
   // Go to kanban
   await page.goto(`/project/${pslug}/kanban`);
-  await page.waitForTimeout(1000);
   await loginIfNeeded(page);
-  await page.waitForTimeout(1000);
+  await expect(page.locator('section.main.kanban')).toBeVisible();
 
   // Enable the modal toggle if not enabled
   const toggleInput = page.locator('#open-in-modal-input');
@@ -18,7 +17,7 @@ test('open US detail modal from Kanban and preserve scroll', async ({ page }) =>
     const checked = await toggleInput.isChecked();
     if (!checked) {
       await page.click('label[for="open-in-modal-input"]');
-      await page.waitForTimeout(1000);
+      await expect(toggleInput).toBeChecked();
     }
   }
 
@@ -30,7 +29,6 @@ test('open US detail modal from Kanban and preserve scroll', async ({ page }) =>
   await expect(firstCardLink).toBeVisible();
   const subject = (await firstCardLink.textContent())?.trim() || '';
   await firstCardLink.click();
-  await page.waitForTimeout(1000);
 
   // Assert modal shown and subject present
   const modal = page.locator('.lightbox-us-detail.open');
@@ -41,7 +39,7 @@ test('open US detail modal from Kanban and preserve scroll', async ({ page }) =>
 
   // Close and verify scroll
   await page.keyboard.press('Escape');
-  await page.waitForTimeout(1000);
+  await expect(modal).toBeHidden();
   const afterScroll = await page.evaluate(() => window.scrollY);
   expect(Math.abs(afterScroll - beforeScroll)).toBeLessThan(5);
 });

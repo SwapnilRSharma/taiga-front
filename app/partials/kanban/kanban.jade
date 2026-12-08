@@ -52,7 +52,10 @@ div.wrapper(
                                 ng-change="setOpenUsInModal(ctrl.openUsInModal)"
                             )
                             div
-                        label(for="open-in-modal-input") Open details in modal
+                        label(
+                            for="open-in-modal-input"
+                            translate="KANBAN.OPEN_DETAILS_IN_MODAL"
+                        )
                     tg-kanban-board-zoom(
                         on-zoom-change="ctrl.setZoom(zoomLevel, zoom)"
                     )

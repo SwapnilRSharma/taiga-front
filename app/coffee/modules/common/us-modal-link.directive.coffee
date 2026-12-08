@@ -30,7 +30,8 @@ UsModalLinkDirective = ($tgStorage, tgLightboxFactory) ->
             return if !ref
 
             event.preventDefault()
-            event.stopPropagation()
+            # Prevent any other click handlers on the same element (e.g. tgNav) from firing
+            event.stopImmediatePropagation()
 
             onClose = ->
                 try

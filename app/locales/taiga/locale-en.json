@@ -1446,6 +1446,7 @@
             "SHOW": "tags",
             "HIDE": "Hide tags"
         },
+        "OPEN_DETAILS_IN_MODAL": "Open details in modal",
         "FORECASTING": {
             "TITLE": "Velocity forecasting",
             "BACKLOG": "return to backlog",
@@ -1671,7 +1672,8 @@
         "ARCHIVED": "(Archived)",
         "CREATE_SWIMLANE": "Create more swimlanes",
         "UNCLASSIFIED_USER_STORIES": "Unclassified user stories",
-        "UNCLASSIFIED_USER_STORIES_TOOLTIP": "The user stories that are not part of any swimlane are here."
+        "UNCLASSIFIED_USER_STORIES_TOOLTIP": "The user stories that are not part of any swimlane are here.",
+        "OPEN_DETAILS_IN_MODAL": "Open details in modal"
     },
     "SEARCH": {
         "PAGE_TITLE": "Search - {{projectName}}",
