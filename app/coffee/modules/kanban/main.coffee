@@ -85,6 +85,13 @@ class KanbanController extends mixOf(taiga.Controller, taiga.PageMixin, taiga.Fi
         @.isLightboxOpened = false # True when a lighbox is open
         @.isRefreshNeeded = false  # True if a lighbox is open and some event arrived
 
+        # Preference: open user story details in a modal
+        @.openUsInModal = !!@storage.get('us-open-in-modal', false)
+
+        @scope.setOpenUsInModal = (value) =>
+            @.openUsInModal = !!value
+            @storage.set('us-open-in-modal', @.openUsInModal)
+
         return if @.applyStoredFilters(@params.pslug, "kanban-filters", @.validQueryParams)
 
         @scope.sectionName = @translate.instant("KANBAN.SECTION_NAME")

@@ -93,6 +93,13 @@ class BacklogController extends mixOf(taiga.Controller, taiga.PageMixin, taiga.F
         @scope.showGraphPlaceholder = null
         @displayVelocity = false
 
+        # Preference: open user story details in a modal
+        @.openUsInModal = !!@storage.get('us-open-in-modal', false)
+
+        @scope.setOpenUsInModal = (value) =>
+            @.openUsInModal = !!value
+            @storage.set('us-open-in-modal', @.openUsInModal)
+
         @.initializeEventHandlers()
 
         promise = @.loadInitialData()
