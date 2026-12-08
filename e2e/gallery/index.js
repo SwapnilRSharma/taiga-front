@@ -8,7 +8,7 @@
 
 var express = require('express');
 var glob = require('glob');
-var sizeOf = require('image-size');
+var sizeOf = require('image-size-next');
 
 var app = express();
 
