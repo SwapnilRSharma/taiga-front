@@ -59,13 +59,27 @@
 .taskboard-actions {
     align-items: center;
     display: flex;
-    justify-content: space-between;
-    width: 100%;
+    justify-content: flex-end;
+    /* allow title + actions to share a single row on wide screens */
+    width: auto;
+    gap: .5rem;
 }
 
 .kanban-header {
     background: $color-white;
-    padding: 0 1rem 1rem 0;
+    /* compact header: reduce vertical space and consolidate into one row */
+    padding: 0 .75rem .5rem 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap; /* wrap to a second row on narrow screens */
+    gap: .5rem 1rem;
+
+    /* inline main title without extra vertical margins */
+    header {
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
 
     .button-filter {
         color: $color-link-primary;
@@ -80,9 +94,16 @@
 .kanban-table-options-start {
     align-items: center;
     display: flex;
+    gap: .5rem;
 
     tg-input-search {
         margin-left: .5rem;
         width: 185px;
     }
+}
+
+.kanban-table-options-end {
+    align-items: center;
+    display: flex;
+    gap: .5rem;
 }
