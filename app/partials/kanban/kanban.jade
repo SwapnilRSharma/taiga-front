@@ -41,6 +41,21 @@ div.wrapper(
                     )
 
                 .kanban-table-options-end
+                    // Toggle: open details in modal
+                    .display-modal-toggle
+                        .check.js-check(ng-class="{'active': ctrl.openUsInModal}")
+                            input(
+                                type="checkbox"
+                                id="open-in-modal-input"
+                                ng-checked="ctrl.openUsInModal"
+                                ng-model="ctrl.openUsInModal"
+                                ng-change="setOpenUsInModal(ctrl.openUsInModal)"
+                            )
+                            div
+                        label(
+                            for="open-in-modal-input"
+                            translate="KANBAN.OPEN_DETAILS_IN_MODAL"
+                        )
                     tg-kanban-board-zoom(
                         on-zoom-change="ctrl.setZoom(zoomLevel, zoom)"
                     )

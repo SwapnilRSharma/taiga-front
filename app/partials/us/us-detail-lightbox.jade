@@ -1,0 +1,124 @@
+//- This source code is licensed under the terms of the
+//- GNU Affero General Public License found in the LICENSE file in
+//- the root directory of this source tree.
+//-
+//- Copyright (c) 2021-present Kaleidos INC
+
+// Lightbox container content for User Story detail
+tg-lightbox-close
+
+.us-detail-lightbox-content(ng-class="{blocked: us.is_blocked}")
+  // Header and main controls
+  .detail-header
+    tg-detail-header(
+      item="us"
+      section-name="sectionName"
+      project="project"
+      required-perm="modify_us"
+      ng-if="project && us"
+      type="text"
+    )
+
+    // Belongs to epics
+    .detail-header-line.belong-to-epics-wrapper(ng-if="!!project.is_epics_activated")
+      .related-to-epics
+        tg-belong-to-epics(
+          epics="::us.epics"
+          item="::us"
+          format="text"
+        )
+
+  .detail-body
+    .detail-content
+      section.duty-content
+        tg-item-wysiwyg(
+          type="us"
+          model="us"
+          required-perm="modify_us"
+        )
+
+      // Custom Fields
+      tg-custom-attributes-values(
+        ng-model="us"
+        type="userstory"
+        project="project"
+        required-edition-perm="modify_us"
+      )
+
+      tg-attachments-full(
+        obj-id="us.id"
+        type="us"
+        project-id="projectId"
+        edit-permission="modify_us"
+      )
+
+      include ../includes/modules/related-tasks
+
+      tg-history-section(
+        ng-if="us"
+        type="us"
+        name="us"
+        id="us.id"
+        project="project"
+        total-comments="us.total_comments"
+      )
+
+  // Right column
+  sidebar.ticket-data
+    section.ticket-header
+      span.ticket-title(
+        tg-us-status-display
+        ng-model="us"
+      )
+      span.detail-status(
+        tg-us-status-button
+        ng-model="us"
+      )
+
+    section.ticket-section.ticket-estimation(
+      tg-us-estimation
+      ng-model="us"
+    )
+
+    section.ticket-section.ticket-assigned-users(
+      tg-assigned-users
+      ng-model="us"
+      required-perm="modify_us"
+    )
+
+    section.ticket-section.ticket-watchers
+      tg-watchers(
+        item="us"
+        active-users="activeUsers"
+        on-watch="onWatch()"
+        on-unwatch="onUnwatch()"
+        required-perm="modify_us"
+      )
+
+    section.ticket-section.ticket-detail-settings
+      tg-due-date(
+        due-date="us.due_date"
+        format="button"
+        is-closed="us.is_closed"
+        item="us"
+        obj-type="us"
+        tg-check-permission="modify_us"
+      )
+      tg-us-team-requirement-button(
+        ng-model="us"
+        tg-check-permission="modify_us"
+      )
+      tg-us-client-requirement-button(
+        ng-model="us"
+        tg-check-permission="modify_us"
+      )
+      tg-block-button(
+        tg-check-permission="modify_us"
+        ng-model="us"
+      )
+      tg-delete-button(
+        tg-check-permission="delete_us"
+        on-delete-title="{{'Delete User Story' | translate}}"
+        on-delete-go-to-url="onDeleteGoToUrl"
+        ng-model="us"
+      )

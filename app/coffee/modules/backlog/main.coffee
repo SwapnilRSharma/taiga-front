@@ -85,6 +85,13 @@ class BacklogController extends mixOf(taiga.Controller, taiga.PageMixin, taiga.F
         @scope.noSwimlaneUserStories = false
         @scope.swimlanesList = Immutable.List()
 
+        # Preference: open user story details in a modal
+        @.openUsInModal = !!@storage.get('us-open-in-modal', false)
+
+        @scope.setOpenUsInModal = (value) =>
+            @.openUsInModal = !!value
+            @storage.set('us-open-in-modal', @.openUsInModal)
+
         return if @.applyStoredFilters(@params.pslug, "backlog-filters", @.validQueryParams)
 
         @scope.sectionName = @translate.instant("BACKLOG.SECTION_NAME")
