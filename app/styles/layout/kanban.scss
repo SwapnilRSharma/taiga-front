@@ -4,7 +4,8 @@
     height: $main-height;
     max-height: 100%;
     max-width: 100%;
-    padding: 1rem 0 0 1rem;
+    /* tighter top padding so columns start nearer the top */
+    padding: .5rem 0 0 1rem;
     position: relative;
 
     &.swimlane {
@@ -41,7 +42,8 @@
     height: 100%;
     margin-top: 1px;
     overflow: hidden;
-    row-gap: 1rem;
+    /* tighten vertical gap between header/filter and board */
+    row-gap: .5rem;
     &.expanded {
         grid-template-columns: 10fr;
     }
