@@ -14,7 +14,7 @@ module = angular.module("taigaUserStories")
 ## User story Detail Lightbox Directive
 #############################################################################
 
-UsDetailLightboxDirective = (lightboxService, $tgResources, tgProjectService, $tgTemplate, $compile, $tgNavUrls, $translate) ->
+UsDetailLightboxDirective = (lightboxService, $tgResources, tgProjectService, $tgTemplate, $compile, $tgNavUrls, $translate, $rootScope) ->
     link = ($scope, $el, $attrs) ->
         # Inputs provided by tgLightboxFactory scope merge
         # - usref: user story ref
@@ -46,6 +46,7 @@ UsDetailLightboxDirective = (lightboxService, $tgResources, tgProjectService, $t
         $tgResources.userstories.getByRef($scope.projectId, $scope.usref, {include_attachments: 1, include_tasks: 1}).then (us) ->
             $scope.us = us
             $scope.usId = us.id
+            $rootScope.$broadcast("userstory:loaded", us)
             # compile inner template now that scope is populated
             template = $tgTemplate.get("us/us-detail-lightbox.html", true)
             html = $compile(template)($scope)
@@ -72,5 +73,6 @@ module.directive("tgLbUsDetail", [
     "$compile",
     "$tgNavUrls",
     "$translate",
+    "$rootScope",
     UsDetailLightboxDirective
 ])
