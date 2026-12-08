@@ -90,8 +90,12 @@ class DiscoverSearchController
         return {}
 
     onChangeFilter: (filter, q) ->
+        # Normalize user input: trim whitespace and no-op on empty submissions
+        trimmedQ = if q? then String(q).trim() else ""
+        return if trimmedQ.length == 0
+
         @.filter = filter
-        @.q = q
+        @.q = trimmedQ
 
         @route.updateParams({
             filter: @.filter,
