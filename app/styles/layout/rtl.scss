@@ -446,6 +446,38 @@
         }
     }
 
+    /* Compact Kanban header RTL alignment */
+    .kanban {
+        .kanban-header {
+            /* mirror auto margins so actions group pushes left in RTL */
+            .taskboard-actions {
+                margin-right: auto;
+                margin-left: 0;
+                justify-content: flex-start;
+            }
+        }
+    }
+
+    /* flip inline gaps for controls */
+    .kanban-table-options-start {
+        tg-input-search {
+            margin-right: .5rem;
+            margin-left: 0;
+        }
+    }
+
+    .board-zoom {
+        .board-zoom-title {
+            margin-left: .5rem;
+            margin-right: 0;
+        }
+    }
+
+    .zoom-radio:not(:last-child) {
+        margin-left: .5rem;
+        margin-right: 0;
+    }
+
     .taskboard-table-body .task-column,
     .kanban-table-body .task-column {
         margin: 0 0 0 5px;
