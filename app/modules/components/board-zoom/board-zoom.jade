@@ -5,7 +5,7 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-.board-zoom
+.board-zoom(role="radiogroup" ng-attr-aria-label="{{ 'ZOOM.TITLE' | translate }}")
     .board-zoom-title {{ 'ZOOM.TITLE' | translate }}
 
     label.zoom-radio(ng-attr-title="{{ 'ZOOM.ZOOM-1' | translate }}")
@@ -14,6 +14,7 @@
             value="0"
             ng-model="value"
             tg-bind-scope
+            ng-attr-aria-label="{{ 'ZOOM.ZOOM-1' | translate }}"
         )
         .checkmark
             span {{ 'ZOOM.ZOOM-1' | translate }}
@@ -24,6 +25,7 @@
             value="1"
             ng-model="value"
             tg-bind-scope
+            ng-attr-aria-label="{{ 'ZOOM.ZOOM-2' | translate }}"
         )
         .checkmark
             span {{ 'ZOOM.ZOOM-2' | translate }}
@@ -34,6 +36,7 @@
             value="2"
             ng-model="value"
             tg-bind-scope
+            ng-attr-aria-label="{{ 'ZOOM.ZOOM-3' | translate }}"
         )
         .checkmark
             span {{ 'ZOOM.ZOOM-3' | translate }}
@@ -44,6 +47,7 @@
             value="3"
             ng-model="value"
             tg-bind-scope
+            ng-attr-aria-label="{{ 'ZOOM.ZOOM-4' | translate }}"
         )
         .checkmark
             span {{ 'ZOOM.ZOOM-4' | translate }}

@@ -4,7 +4,8 @@
     height: $main-height;
     max-height: 100%;
     max-width: 100%;
-    padding: 1rem 0 0 1rem;
+    /* tighter top padding so columns start nearer the top */
+    padding: .5rem 0 0 1rem;
     position: relative;
 
     &.swimlane {
@@ -41,7 +42,8 @@
     height: 100%;
     margin-top: 1px;
     overflow: hidden;
-    row-gap: 1rem;
+    /* tighten vertical gap between header/filter and board */
+    row-gap: .5rem;
     &.expanded {
         grid-template-columns: 10fr;
     }
@@ -59,13 +61,27 @@
 .taskboard-actions {
     align-items: center;
     display: flex;
-    justify-content: space-between;
-    width: 100%;
+    justify-content: flex-end;
+    /* allow title + actions to share a single row on wide screens */
+    width: auto;
+    gap: .5rem;
 }
 
 .kanban-header {
     background: $color-white;
-    padding: 0 1rem 1rem 0;
+    /* compact header: reduce vertical space and consolidate into one row */
+    padding: 0 .75rem .5rem 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap; /* wrap to a second row on narrow screens */
+    gap: .5rem 1rem;
+
+    /* inline main title without extra vertical margins */
+    header {
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
 
     .button-filter {
         color: $color-link-primary;
@@ -80,9 +96,16 @@
 .kanban-table-options-start {
     align-items: center;
     display: flex;
+    gap: .5rem;
 
     tg-input-search {
         margin-left: .5rem;
         width: 185px;
     }
+}
+
+.kanban-table-options-end {
+    align-items: center;
+    display: flex;
+    gap: .5rem;
 }

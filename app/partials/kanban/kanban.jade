@@ -23,6 +23,8 @@ div.wrapper(
                         ng-click="ctrl.openFilter = !ctrl.openFilter"
                         title="{{ctrl.selectedFilters.length}} {{'COMMON.FILTERS.APPLIED_FILTERS_NUM' | translate}}"
                         ng-class="{active: ctrl.openFilter}"
+                        ng-attr-aria-label="{{ctrl.selectedFilters.length}} {{'COMMON.FILTERS.APPLIED_FILTERS_NUM' | translate}}"
+                        ng-attr-aria-pressed="{{ ctrl.openFilter ? 'true' : 'false' }}"
                     )
                         tg-svg(svg-icon="icon-filters")
                         span.text(
@@ -53,7 +55,6 @@ div.wrapper(
                     filters="ctrl.filters"
                     custom-filters="ctrl.customFilters"
                     selected-filters="ctrl.selectedFilters"
-                    customFilters="ctl.customFilters"
                     on-save-custom-filter="ctrl.saveCustomFilter(name)"
                     on-add-filter="ctrl.addFilter(filter)"
                     on-select-custom-filter="ctrl.selectCustomFilter(filter)"
