@@ -57,12 +57,11 @@ UsDetailLightboxDirective = (lightboxService, $tgResources, tgProjectService, $t
         $scope.$on "$destroy", ->
             $el.off()
 
+    # Use a child scope so tgLightboxFactory.create can merge params into it and
+    # the directive inherits page scope (project, activeUsers, etc.).
     return {
         link: link,
-        scope: {
-            usref: "<",
-            onClose: "&?"
-        }
+        scope: true
     }
 
 module.directive("tgLbUsDetail", [
