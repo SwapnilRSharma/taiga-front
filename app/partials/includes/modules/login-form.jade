@@ -20,14 +20,24 @@
             )
 
         fieldset.login-password
+            // Password field with show/hide toggle
             input(
-                type="password"
+                id="password"
+                ng-attr-type="{{ showPassword ? 'text' : 'password' }}"
                 name="password"
                 data-required="true"
                 placeholder="{{'LOGIN_COMMON.PLACEHOLDER_AUTH_PASSWORD' | translate}}"
                 ng-focus="capslockIcon = !capslockIcon"
                 ng-keyup="onKeyUp($event)"
             )
+            // Button toggles password visibility; aria-label reflects current state
+            button.password-toggle(
+                type="button"
+                ng-click="showPassword = !showPassword"
+                ng-attr-aria-label="{{ showPassword ? 'Hide password' : 'Show password' }}"
+                ng-attr-aria-pressed="{{ showPassword ? 'true' : 'false' }}"
+                data-testid="password-toggle"
+            ) {{ showPassword ? 'Hide' : 'Show' }}
 
             a.forgot-pass(
                 href=""
