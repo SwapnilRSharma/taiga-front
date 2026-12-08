@@ -71,6 +71,20 @@ div.wrapper(tg-backlog, ng-controller="BacklogController as ctrl",
                                     change="ctrl.changeQ(q)"
                                 )
 
+                                .display-modal-toggle(ng-if="userstories.length")
+                                    .check.js-check(ng-class="{'active': ctrl.openUsInModal}")
+                                        input(
+                                            type="checkbox"
+                                            id="open-in-modal-input-backlog"
+                                            ng-checked="ctrl.openUsInModal"
+                                            ng-model="ctrl.openUsInModal"
+                                            ng-change="setOpenUsInModal(ctrl.openUsInModal)"
+                                        )
+                                        div
+                                    label(
+                                        for="open-in-modal-input-backlog"
+                                    ) Open details in modal
+
                                 .display-tags-button#show-tags(ng-if="userstories.length")
                                     .check.js-check(
                                         ng-class="{'active': ctrl.showTags}"
