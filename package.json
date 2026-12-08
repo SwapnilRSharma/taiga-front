@@ -97,7 +97,8 @@
     "stylelint-scss": "^3.18.0",
     "through2": "^2.0.1",
     "uuid": "^3.3.2",
-    "vinyl-fs": "^2.1.1"
+    "vinyl-fs": "^2.1.1",
+    "@playwright/test": "^1.44.0"
   },
   "pre-commit": [
     "scss-lint"

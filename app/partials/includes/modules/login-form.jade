@@ -16,7 +16,6 @@
                 autofocus
                 required
                 name="username"
-                // Bind a model so the control participates in Angular form validation
                 ng-model="dataLogin.username"
                 data-required="true"
                 placeholder="{{'LOGIN_COMMON.PLACEHOLDER_AUTH_NAME' | translate}}"
@@ -26,7 +25,6 @@
             input(
                 type="password"
                 name="password"
-                // Mark as required and bind model so Angular validation works when empty
                 required
                 ng-model="dataLogin.password"
                 data-required="true"
@@ -48,7 +46,6 @@
             button.btn-small.full(
                 variant="primary"
                 type="submit"
-                // Disable submit until both required fields are non-empty
                 ng-disabled="loginForm.$invalid"
                 title="{{'LOGIN_COMMON.ACTION_SIGN_IN' | translate}}"
                 translate="LOGIN_COMMON.ACTION_SIGN_IN"
