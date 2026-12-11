@@ -1,4 +1,8 @@
 .admin-membership-table {
+    // Prevent horizontal overflow on narrow viewports by allowing
+    // horizontal scroll within the table container
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     .title {
         @include font-type(medium);
     }
