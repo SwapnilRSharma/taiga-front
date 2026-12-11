@@ -97,4 +97,18 @@
         flex-basis: 50px;
         flex-grow: 1;
     }
+    @media (max-width: 768px) {
+        .row-member,
+        .row-role,
+        .row-admin,
+        .row-status,
+        .header-member,
+        .header-role,
+        .header-admin,
+        .header-status {
+            // Allow columns to shrink on narrow viewports to avoid horizontal overflow
+            flex-basis: auto;
+            min-width: 0;
+        }
+    }
 }
