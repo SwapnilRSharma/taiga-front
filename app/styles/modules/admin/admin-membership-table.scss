@@ -1,4 +1,11 @@
 .admin-membership-table {
+    // NOTE: The memberships table is built on top of `.basic-table`, which
+    // sets `.row { flex-wrap: nowrap; }`. Combined with the fixed
+    // `flex-basis`/`min-width` values below for member/role/admin/status
+    // columns, this forces horizontal overflow on narrow viewports.
+    //
+    // Mobile behaviour will be adjusted by relaxing these constraints under
+    // a responsive breakpoint while keeping the desktop layout unchanged.
     .title {
         @include font-type(medium);
     }
