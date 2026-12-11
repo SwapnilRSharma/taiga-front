@@ -12,23 +12,23 @@ To guard against regressions, we will exercise the memberships admin page across
 
 ## Tasks
 
-- [ ] `t1` Analyze current memberships layout and overflow behavior
+- [x] `t1` Analyze current memberships layout and overflow behavior
   - intent: Inspect the memberships admin page in the running app across viewport sizes to confirm where and why horizontal overflow occurs and document any constraints from shared table/layout styles.
   - files: `app/partials/admin/admin-memberships.jade`, `app/partials/includes/modules/admin/admin-membership-table.jade`, `app/styles/modules/admin/admin-membership-table.scss`, `app/styles/layout/admin-memberships.scss`
   - acceptance: Root cause of horizontal overflow is clearly understood with notes on which selectors and properties must change.
-- [ ] `t2` Implement responsive CSS for memberships table
+- [x] `t2` Implement responsive CSS for memberships table
   - intent: Update the memberships table and related layout SCSS to behave responsively below the chosen breakpoint, eliminating horizontal overflow on narrow viewports while preserving the existing desktop appearance.
   - files: `app/styles/modules/admin/admin-membership-table.scss`, `app/styles/layout/admin-memberships.scss`
   - acceptance: On a narrow viewport (< 768px) the memberships table no longer forces body-level horizontal scrolling, and on wider viewports the layout matches current production behavior.
-- [ ] `t3` Adjust markup if needed for mobile-friendly layout
+- [x] `t3` Adjust markup if needed for mobile-friendly layout
   - intent: Make minimal, backward-compatible tweaks to the memberships Jade templates to better support wrapping or stacking of columns on small screens, such as adding semantic wrappers or utility classes used only by the new responsive styles.
   - files: `app/partials/admin/admin-memberships.jade`, `app/partials/includes/modules/admin/admin-membership-table.jade`
   - acceptance: Any template changes are reflected correctly on both desktop and mobile layouts without changing visible behavior except improved responsiveness.
-- [ ] `t4` Add/extend Playwright E2E coverage for memberships page
+- [x] `t4` Add/extend Playwright E2E coverage for memberships page
   - intent: Create or update Playwright tests to visit the project membership admin page, set mobile and desktop viewports, and verify that on mobile there is no horizontal overflow while key interactions like toggling admin and changing role still function.
   - files: `e2e/suites/admin/members.e2e.js`, `e2e/helpers/admin-memberships.js`, `e2e/playwright/*`
   - acceptance: New or updated Playwright tests fail against the old layout with horizontal overflow and pass after the responsive changes, covering both narrow and wide viewport behaviors.
-- [ ] `t5` Run test suite and perform manual UI checks
+- [x] `t5` Run test suite and perform manual UI checks
   - intent: Execute the relevant automated test suites (unit/e2e/Playwright) and manually check the memberships page at representative viewport widths to ensure there are no regressions.
   - files: `package.json`, `e2e/*`
   - acceptance: All targeted tests pass and manual inspection confirms the memberships table fits within the viewport on narrow screens and remains correct on larger screens.
