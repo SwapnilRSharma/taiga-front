@@ -8,6 +8,9 @@ async function loginAsAdmin(page) {
     await page.goto('/login');
     await page.waitForTimeout(1000);
 
+    await page.waitForSelector('input[name="username"]');
+    await page.waitForTimeout(1000);
+
     await page.fill('input[name="username"]', 'admin');
     await page.waitForTimeout(1000);
 
