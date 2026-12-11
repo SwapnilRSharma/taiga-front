@@ -1,4 +1,7 @@
 .admin-membership-table {
+    // Prevent this table from forcing page‑level horizontal scroll on narrow viewports
+    overflow-x: auto;
+    max-width: 100%;
     .title {
         @include font-type(medium);
     }
