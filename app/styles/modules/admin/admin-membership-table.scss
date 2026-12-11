@@ -97,4 +97,24 @@
         flex-basis: 50px;
         flex-grow: 1;
     }
+    @media (max-width: 768px) {
+        // Allow each row in the admin membership table to wrap on small screens so
+        // long content/actions do not force a horizontal scrollbar.
+        .row {
+            flex-wrap: wrap;
+        }
+
+        .row-member,
+        .row-role,
+        .row-admin,
+        .row-status,
+        .header-member,
+        .header-role,
+        .header-admin,
+        .header-status {
+            // Allow columns to shrink on narrow viewports to avoid horizontal overflow
+            flex-basis: auto;
+            min-width: 0;
+        }
+    }
 }
