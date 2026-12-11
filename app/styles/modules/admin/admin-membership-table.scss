@@ -94,7 +94,15 @@
     }
     .row-status,
     .header-status {
-        flex-basis: 50px;
-        flex-grow: 1;
+         flex-basis: 50px;
+         flex-grow: 1;
+     }
+
+    // On narrow viewports let rows wrap so the table
+    // fits the available width instead of overflowing horizontally.
+    @include mobile {
+        .row {
+            flex-wrap: wrap;
+        }
     }
-}
+ }
