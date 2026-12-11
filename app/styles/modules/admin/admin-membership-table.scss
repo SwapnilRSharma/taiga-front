@@ -1,4 +1,11 @@
 .admin-membership-table {
+    // Avoid hard horizontal overflow on small screens by allowing
+    // the memberships table to scroll within the viewport instead
+    // of spilling past it.
+    @include mobile {
+        overflow-x: auto;
+    }
+
     .title {
         @include font-type(medium);
     }
