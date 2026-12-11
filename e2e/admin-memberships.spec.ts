@@ -1,34 +1,49 @@
 import { test, expect } from '@playwright/test';
 
+// NOTE: This spec assumes the default Taiga dev stack is seeded with:
+// - an "admin" user with password "123123"
+// - at least one project visible on the dashboard after login.
+// If those preconditions are not met the test will fail with an explicit
+// message so it is clear that the environment, not the layout, is broken.
 test('project members table does not overflow horizontally on narrow viewports', async ({ page }) => {
   // Narrow viewport to reproduce the original issue
   await page.setViewportSize({ width: 600, height: 800 });
 
   await page.goto('/');
-  await page.waitForTimeout(1000);
+
+  const usernameField = page.getByLabel(/username/i);
+  const passwordField = page.getByLabel(/password/i);
+
+  await expect(
+    usernameField,
+    'Expected login form at "/" (username field missing). Ensure the Taiga dev stack is running.'
+  ).toBeVisible();
 
   // Login as the default demo user (seeded in the taiga dev stack)
-  await page.getByLabel(/username/i).fill('admin');
-  await page.getByLabel(/password/i).fill('123123');
-  await page.waitForTimeout(1000);
+  await usernameField.fill('admin');
+  await passwordField.fill('123123');
   await page.getByRole('button', { name: /log in|signin|sign in/i }).click();
-  await page.waitForTimeout(1000);
 
-  // Open the first project in the list
+  // Wait for the projects dashboard to be visible
   const firstProject = page.locator('.project-name, .home-project-name').first();
+  await expect(
+    firstProject,
+    'Expected at least one project for the demo admin user. Ensure demo data is seeded.'
+  ).toBeVisible();
   await firstProject.click();
-  await page.waitForTimeout(1000);
 
   // Go to project admin -> members/settings page
-  await page.getByRole('link', { name: /settings|admin/i }).first().click();
-  await page.waitForTimeout(1000);
-  await page.getByRole('link', { name: /memberships|members/i }).first().click();
-  await page.waitForTimeout(1000);
+  const settingsLink = page.getByRole('link', { name: /settings|admin/i }).first();
+  await expect(settingsLink).toBeVisible();
+  await settingsLink.click();
+
+  const membershipsLink = page.getByRole('link', { name: /memberships|members/i }).first();
+  await expect(membershipsLink).toBeVisible();
+  await membershipsLink.click();
 
   // Ensure the memberships table is visible
   const table = page.locator('section.admin-membership-table');
   await expect(table).toBeVisible();
-  await page.waitForTimeout(1000);
 
   // Assert there is no horizontal overflow at the document level
   const hasHorizontalOverflow = await page.evaluate(() => {
@@ -36,6 +51,4 @@ test('project members table does not overflow horizontally on narrow viewports',
     return root.scrollWidth > root.clientWidth + 1;
   });
   expect(hasHorizontalOverflow).toBe(false);
-
-  await page.waitForTimeout(1000);
 });
