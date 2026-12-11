@@ -5,14 +5,14 @@
 //-
 //- Copyright (c) 2021-present Kaleidos INC
 
-section.admin-membership-table.basic-table
+section.admin-membership-table.basic-table(data-test="admin-memberships-table")
     .row.title
         div.header-member(translate="ADMIN.MEMBERSHIP.COLUMN_MEMBER")
         div.header-admin(translate="ADMIN.MEMBERSHIP.COLUMN_ADMIN")
         div.header-role(translate="ADMIN.MEMBERSHIP.COLUMN_ROLE")
         div.header-status(translate="ADMIN.MEMBERSHIP.COLUMN_STATUS")
 
-    .row(ng-repeat="member in memberships")
+    .row(ng-repeat="member in memberships" data-test="admin-membership-row")
         div.row-member(tg-memberships-row-avatar="member")
         div.row-admin(tg-memberships-row-admin-checkbox="member")
         div.row-role(tg-memberships-row-role-selector="member")
