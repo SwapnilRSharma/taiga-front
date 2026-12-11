@@ -104,4 +104,38 @@
         flex-basis: 50px;
         flex-grow: 1;
     }
+
+    // Mobile layout: relax fixed widths and allow rows to wrap so the
+    // memberships table fits within narrow viewports without forcing
+    // body-level horizontal scrolling.
+    @include until($tablet) {
+        .row {
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .row-member,
+        .row-role,
+        .header-member,
+        .header-role {
+            flex-basis: 100%;
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .row-admin,
+        .header-admin,
+        .row-status,
+        .header-status {
+            flex-basis: auto;
+            flex-grow: 0;
+            min-width: 0;
+        }
+
+        .row-status {
+            justify-content: flex-start;
+            margin-top: .5rem;
+            width: 100%;
+        }
+    }
 }
