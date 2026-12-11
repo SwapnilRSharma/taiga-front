@@ -97,4 +97,28 @@
         flex-basis: 50px;
         flex-grow: 1;
     }
+
+    // Prevent horizontal overflow at narrow viewports
+    // On small screens the fixed min-widths from the desktop layout can exceed the viewport
+    // and, combined with the generic .basic-table nowrap rows, cause horizontal overflow.
+    // Allow rows to wrap and stack columns vertically below tablet width so the table fits.
+    @include until($tablet) {
+        .row {
+            flex-wrap: wrap; // override .basic-table default nowrap
+        }
+
+        // Stack each cell full-width to avoid overflow and allow content to shrink
+        .row-member,
+        .row-admin,
+        .row-role,
+        .row-status,
+        .header-member,
+        .header-admin,
+        .header-role,
+        .header-status {
+            flex-basis: 100% !important;
+            min-width: 0; // allow flex items to shrink within the viewport
+            padding-right: 0;
+        }
+    }
 }
