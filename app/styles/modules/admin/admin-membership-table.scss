@@ -1,4 +1,8 @@
 .admin-membership-table {
+    // Allow the memberships table to scroll horizontally when its flex
+    // columns cannot shrink on very narrow viewports, instead of
+    // overflowing the page.
+    overflow-x: auto;
     .title {
         @include font-type(medium);
     }
