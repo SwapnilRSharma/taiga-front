@@ -102,4 +102,11 @@
         flex-basis: 50px;
         flex-grow: 1;
     }
+    @media (max-width: 767px) {
+        // On narrow viewports keep the table within the viewport by allowing
+        // horizontal scrolling inside the membership table section instead of
+        // at the page level.
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
 }
