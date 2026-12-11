@@ -34,4 +34,13 @@
             width: 85px;
         }
     }
+    .admin-membership-table-wrapper {
+        width: 100%;
+        @media (max-width: 767px) {
+            // Contain membership table overflow inside the admin section on
+            // small screens so the overall page does not scroll horizontally.
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+    }
 }
