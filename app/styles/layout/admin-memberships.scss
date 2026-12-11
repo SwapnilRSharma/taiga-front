@@ -35,3 +35,11 @@
         }
     }
 }
+
+// Allow the memberships table to wrap on small screens instead of forcing
+// a single flex row that overflows horizontally.
+.admin-membership-table.basic-table {
+    .row {
+        flex-wrap: wrap;
+    }
+}
