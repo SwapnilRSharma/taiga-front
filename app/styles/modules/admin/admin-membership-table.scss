@@ -1,4 +1,9 @@
 .admin-membership-table {
+    // NOTE: This table currently relies on fixed flex-basis + min-width values
+    // for its columns combined with `.basic-table`'s `flex-wrap: nowrap` rows.
+    // On very narrow viewports these constraints cause the row width to exceed
+    // the viewport and create horizontal overflow at the page level. The
+    // responsive adjustments in subsequent tasks build on this structure.
     .title {
         @include font-type(medium);
     }
